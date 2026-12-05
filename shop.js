@@ -71,6 +71,10 @@ const checkoutMount =
 
 
 let embeddedCheckout = null;
+let editingPersonalisedIndex = null;
+
+const personalisedAddButton =
+  document.getElementById('personalisedAddButton');
 
 
 function money(pence) {
@@ -98,6 +102,17 @@ function itemKey(item) {
 }
 
 
+function resetPersonalisedButton() {
+
+  editingPersonalisedIndex = null;
+
+  if (personalisedAddButton) {
+    personalisedAddButton.textContent =
+      'Add personalised — £69.90';
+  }
+}
+
+
 function addToCart(productId) {
 
   const product =
@@ -105,9 +120,7 @@ function addToCart(productId) {
 
   if (!product) return;
 
-
   let personalisation = '';
-
 
   if (productId === 'personalised') {
 
@@ -119,7 +132,6 @@ function addToCart(productId) {
         .trim()
         .toUpperCase()
         .slice(0, 18);
-
 
     if (
       !personalisation ||
@@ -134,7 +146,6 @@ function addToCart(productId) {
         });
 
       if (input) {
-
         input.focus();
 
         input.classList.add(
@@ -150,6 +161,23 @@ function addToCart(productId) {
 
       return;
     }
+
+
+    // Updating a personalised item already in basket
+    if (
+      editingPersonalisedIndex !== null &&
+      cart[editingPersonalisedIndex]
+    ) {
+
+      cart[editingPersonalisedIndex].personalisation =
+        personalisation;
+
+      saveCart();
+      resetPersonalisedButton();
+      openCart();
+
+      return;
+    }
   }
 
 
@@ -159,16 +187,13 @@ function addToCart(productId) {
     quantity: 1
   };
 
-
   const key =
     itemKey(newItem);
-
 
   const existing =
     cart.find(
       item => itemKey(item) === key
     );
-
 
   if (existing) {
     existing.quantity += 1;
@@ -176,11 +201,10 @@ function addToCart(productId) {
     cart.push(newItem);
   }
 
-
   saveCart();
+  resetPersonalisedButton();
   openCart();
 }
-
 
 function changeQuantity(index, amount) {
 
@@ -193,6 +217,58 @@ function changeQuantity(index, amount) {
   }
 
   saveCart();
+}
+
+
+function editPersonalisation(index) {
+
+  const item = cart[index];
+
+  if (
+    !item ||
+    item.productId !== 'personalised'
+  ) {
+    return;
+  }
+
+  editingPersonalisedIndex = index;
+
+  const input =
+    document.getElementById('nameInput');
+
+  if (input) {
+    input.value =
+      item.personalisation || '';
+
+    input.dispatchEvent(
+      new Event('input', {
+        bubbles: true
+      })
+    );
+  }
+
+  if (personalisedAddButton) {
+    personalisedAddButton.textContent =
+      'Update personalised — £69.90';
+  }
+
+  closeCart();
+
+  setTimeout(() => {
+
+    document
+      .getElementById('personalise')
+      ?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+
+    setTimeout(() => {
+      input?.focus();
+      input?.select();
+    }, 450);
+
+  }, 100);
 }
 
 
@@ -217,6 +293,11 @@ function renderCart() {
   if (basketCount) {
     basketCount.textContent =
       totalQty;
+
+    basketCount.classList.toggle(
+      'is-empty',
+      totalQty === 0
+    );
   }
 
 
@@ -270,7 +351,14 @@ function renderCart() {
 
     const option =
       item.productId === 'personalised'
-        ? `<small>Personalised: ${escapeHtml(item.personalisation)}</small>`
+        ? `<div class="personalisation-summary">
+             <small>Name: ${escapeHtml(item.personalisation)}</small>
+             <button type="button"
+                     class="personalisation-edit"
+                     data-edit-personalisation="${index}">
+               Edit
+             </button>
+           </div>`
         : `<small>Clean unbranded top rail</small>`;
 
 
@@ -351,6 +439,24 @@ function renderCart() {
             button.dataset.cartPlus
           ),
           1
+        )
+      );
+
+    });
+
+
+  document
+    .querySelectorAll(
+      '[data-edit-personalisation]'
+    )
+    .forEach(button => {
+
+      button.addEventListener(
+        'click',
+        () => editPersonalisation(
+          Number(
+            button.dataset.editPersonalisation
+          )
         )
       );
 
