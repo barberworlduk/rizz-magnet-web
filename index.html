@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
   <link rel="preload"
-        href="assets/rizz-magnet-with-scissors.glb"
+        href="assets/rizz-magnet-with-scissors-v2.glb"
         as="fetch"
         crossorigin>
   <link rel="stylesheet" href="styles.css" />
@@ -50,7 +50,7 @@
         <div class="model-card">
           <model-viewer
             id="rizzModel"
-            src="assets/rizz-magnet-with-scissors.glb"
+            src="assets/rizz-magnet-with-scissors-v2.glb"
             alt="Interactive 3D model of the Rizz Magnet barber station"
             camera-controls
             disable-zoom
@@ -68,7 +68,14 @@
             interaction-prompt="auto"
             loading="eager"
             reveal="auto">
-            <div slot="progress-bar" class="progress-wrap"><div class="progress-bar"></div></div>
+            <div slot="progress-bar" class="model-loading" aria-live="polite">
+              <div class="loading-ring">
+                <div class="loading-inner">
+                  <strong>Loading 3D model</strong>
+                  <span class="loading-percent">0%</span>
+                </div>
+              </div>
+            </div>
           </model-viewer>
           <div class="viewer-label"><span class="pulse"></span> Live 3D from your 3MF</div>
           <div class="viewer-hint">Drag / swipe to rotate</div>
