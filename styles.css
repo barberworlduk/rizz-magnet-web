@@ -1012,3 +1012,257 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:#7890a4}.foote
     border-radius:16px;
   }
 }
+
+
+/* ========================================================
+   RESPONSIVE EDITORIAL IMAGE FIX — V2
+   Keep full product imagery visible on iPad + mobile
+   ======================================================== */
+
+/*
+  Product photography should not be cropped.
+  Allow the original image ratio to determine its height.
+*/
+
+.story-media-wide{
+  height:auto;
+  background:#071522;
+}
+
+.story-media-wide img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:center;
+}
+
+
+.blade-editorial-image{
+  height:auto;
+  background:#071522;
+}
+
+.blade-editorial-image img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:center;
+}
+
+
+/* Personalisation image: preserve the whole photograph */
+
+.personalise-visual{
+  min-height:0;
+  height:auto;
+  background:#091522;
+}
+
+.personalise-visual img{
+  position:relative;
+  inset:auto;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:center;
+}
+
+
+/* Lifestyle image — desktop can remain cinematic */
+@media(max-width:1180px){
+
+  /*
+    iPad widths should use the tablet layout instead of
+    squeezing two large editorial columns together.
+  */
+
+  .editorial-intro{
+    grid-template-columns:1fr;
+    gap:32px;
+  }
+
+  .editorial-intro > p{
+    max-width:620px;
+  }
+
+  .story-caption{
+    grid-template-columns:1fr;
+  }
+
+  .story-copy-offset{
+    grid-column:1;
+    width:min(620px,78%);
+    margin-left:auto;
+  }
+
+  .split-story{
+    grid-template-columns:1fr;
+    gap:48px;
+  }
+
+  .story-copy{
+    width:min(620px,78%);
+  }
+
+  .blade-editorial-image{
+    width:100%;
+  }
+
+  .personalise-layout{
+    grid-template-columns:1fr;
+    gap:55px;
+  }
+
+  .personalise-copy{
+    max-width:620px;
+  }
+
+  /*
+    Show the complete lifestyle photograph on tablets.
+  */
+
+  .lifestyle-card{
+    height:auto;
+  }
+
+  .lifestyle-card img{
+    width:100%;
+    height:auto;
+    object-fit:contain;
+    object-position:center;
+  }
+}
+
+
+/* ========================================================
+   PHONE
+   ======================================================== */
+
+@media(max-width:660px){
+
+  /*
+    No fixed image heights on phone.
+    This was causing right / top / bottom cropping.
+  */
+
+  .story-media-wide{
+    width:100%;
+    height:auto;
+  }
+
+  .story-media-wide img{
+    width:100%;
+    height:auto;
+    object-fit:contain;
+  }
+
+
+  .story-caption{
+    padding:
+      34px 22px
+      88px;
+  }
+
+  .story-copy-offset{
+    width:100%;
+    margin:0;
+  }
+
+
+  .split-story{
+    display:flex;
+    flex-direction:column;
+    gap:34px;
+  }
+
+  .story-copy{
+    width:100%;
+  }
+
+
+  .blade-editorial-image{
+    width:100%;
+    height:auto;
+  }
+
+  .blade-editorial-image img{
+    width:100%;
+    height:auto;
+    object-fit:contain;
+  }
+
+
+  .personalise-visual{
+    width:100%;
+    min-height:0;
+    height:auto;
+  }
+
+  .personalise-visual img{
+    position:relative;
+    width:100%;
+    height:auto;
+    object-fit:contain;
+  }
+
+
+  /*
+    Keep the name overlay tied to the full image rather
+    than a cropped container.
+  */
+
+  .personalise-visual .name-overlay{
+    top:25%;
+    width:54%;
+  }
+
+
+  /*
+    Lifestyle photo should also remain entirely visible.
+  */
+
+  .lifestyle-card{
+    height:auto;
+    min-height:0;
+  }
+
+  .lifestyle-card img{
+    position:relative;
+    width:100%;
+    height:auto;
+    object-fit:contain;
+  }
+
+  .lifestyle-copy{
+    left:24px;
+    right:24px;
+    bottom:26px;
+  }
+
+  .lifestyle-shade{
+    background:
+      linear-gradient(
+        0deg,
+        rgba(3,9,20,.88) 0%,
+        rgba(3,9,20,.28) 55%,
+        rgba(3,9,20,.06) 100%
+      );
+  }
+
+
+  /*
+    Prevent large editorial text from causing horizontal
+    visual overflow on narrow phones.
+  */
+
+  .editorial-intro h2,
+  .story-copy-offset h3,
+  .story-copy h3,
+  .personalise-copy h3{
+    max-width:100%;
+    overflow-wrap:normal;
+  }
+}
+
