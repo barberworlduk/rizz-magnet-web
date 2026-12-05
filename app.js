@@ -1,0 +1,23 @@
+const nameInput = document.getElementById('nameInput');
+const nameOverlay = document.getElementById('nameOverlay');
+const clearName = document.getElementById('clearName');
+const model = document.getElementById('rizzModel');
+
+function syncName(){
+  const value = (nameInput.value || 'YOUR NAME').trim().toUpperCase().slice(0,18);
+  nameOverlay.textContent = value || 'YOUR NAME';
+}
+nameInput.addEventListener('input', syncName);
+clearName.addEventListener('click', ()=>{ nameInput.value=''; syncName(); nameInput.focus(); });
+syncName();
+
+if(model){
+  model.addEventListener('progress', (event)=>{
+    const bar = model.querySelector('.progress-bar');
+    if(bar) bar.style.setProperty('--progress', `${Math.round(event.detail.totalProgress*100)}%`);
+  });
+  model.addEventListener('load', ()=>{
+    const wrap = model.querySelector('.progress-wrap');
+    if(wrap) wrap.style.opacity='0';
+  });
+}

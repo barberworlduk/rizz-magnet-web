@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Rizz Magnet — Premium Magnetic Barber Station</title>
+  <meta name="description" content="Rizz Magnet. A premium magnetic barber station with optional personalised name rail." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="#top"><span>RIZZ</span><small>MAGNET</small></a>
+    <nav>
+      <a href="#details">Details</a>
+      <a href="#personalise">Personalise</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="nav-buy" href="#pricing">Order now</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Premium magnetic barber station</div>
+        <h1>Rizz<br><em>Magnet.</em></h1>
+        <p class="lead">Keep your essential tools visible, organised and within reach — while turning the station into part of the shop identity.</p>
+        <div class="actions">
+          <a class="btn primary" href="#personalise">Personalise yours</a>
+          <a class="btn secondary" href="#viewer">Explore 360°</a>
+        </div>
+        <div class="micro-prices"><strong>£49.90</strong> unbranded <span>•</span> <strong>£69.90</strong> personalised</div>
+      </div>
+
+      <div class="model-zone" id="viewer">
+        <div class="spotlight"></div>
+        <div class="halo"></div>
+        <div class="model-card">
+          <model-viewer
+            id="rizzModel"
+            src="assets/rizz-magnet-from-3mf.glb"
+            poster="assets/rizz-1.jpeg"
+            alt="Interactive 3D model of the Rizz Magnet barber station"
+            camera-controls
+            touch-action="pan-y"
+            camera-orbit="-12deg 108deg 105%"
+            min-camera-orbit="auto 58deg 65%"
+            max-camera-orbit="auto 122deg 165%"
+            field-of-view="28deg"
+            min-field-of-view="20deg"
+            max-field-of-view="42deg"
+            shadow-intensity="1.35"
+            shadow-softness="0.85"
+            exposure="1.12"
+            environment-image="neutral"
+            interaction-prompt="auto"
+            loading="eager"
+            reveal="auto">
+            <div slot="progress-bar" class="progress-wrap"><div class="progress-bar"></div></div>
+          </model-viewer>
+          <div class="viewer-label"><span class="pulse"></span> Live 3D from your 3MF</div>
+          <div class="viewer-hint">Drag / swipe to rotate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip">
+    <div class="container trust-grid">
+      <div><strong>Strong magnetic hold</strong><span>Tools lift on and off quickly.</span></div>
+      <div><strong>Razor blade tray</strong><span>The lower section stores blades.</span></div>
+      <div><strong>Personalised option</strong><span>Your barber or shop name.</span></div>
+    </div>
+  </section>
+
+  <section class="section details" id="details">
+    <div class="container intro">
+      <div class="eyebrow">Designed to be noticed</div>
+      <h2>Small details.<br>Sharper station.</h2>
+      <p>The site stays deep navy and cool-toned so the red, white and blue product becomes the visual signature without drifting back into Barberworld’s black-and-gold language.</p>
+    </div>
+
+    <article class="detail-panel image-left">
+      <div class="detail-image magnetic-image"><img src="assets/rizz-4.jpeg" alt="Magnetic hold detail"></div>
+      <div class="detail-copy">
+        <span class="detail-number">01</span>
+        <div class="eyebrow">Strong magnetic hold</div>
+        <h3>Tools where your hand expects them.</h3>
+        <p>Scissors and compatible metal tools stay suspended, visible and ready to lift away in one movement.</p>
+      </div>
+    </article>
+
+    <article class="detail-panel image-right">
+      <div class="detail-copy">
+        <span class="detail-number">02</span>
+        <div class="eyebrow">Built-in blade storage</div>
+        <h3>Razor blades live in the lower tray.</h3>
+        <p>The recessed lower section is designed as blade storage. It is not a non-slip rubber pad; the blade packets remain contained at the base of the station.</p>
+      </div>
+      <div class="detail-image blade-image"><img src="assets/rizz-2.jpeg" alt="Razor blades stored in the lower tray"></div>
+    </article>
+
+    <article class="detail-panel image-left personal-detail" id="personalise">
+      <div class="detail-image name-image">
+        <img src="assets/rizz-1.jpeg" alt="Personalised Rizz Magnet top rail">
+        <div class="name-overlay" id="nameOverlay">KING BARBER</div>
+      </div>
+      <div class="detail-copy">
+        <span class="detail-number">03</span>
+        <div class="eyebrow">Make it yours</div>
+        <h3>Your name becomes part of the station.</h3>
+        <p>Type a barber or shop name below. This is currently a live 2D preview; once we have a source model with a separate name plate, the same input can drive the 3D text.</p>
+        <label for="nameInput">Barber / shop name</label>
+        <div class="name-row">
+          <input id="nameInput" maxlength="18" value="KING BARBER" autocomplete="off" />
+          <button id="clearName" type="button" aria-label="Clear name">×</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section lifestyle">
+    <div class="container lifestyle-card">
+      <img src="assets/rizz-3.jpeg" alt="Rizz Magnet in a premium barbershop">
+      <div class="lifestyle-shade"></div>
+      <div class="lifestyle-copy">
+        <div class="eyebrow">Built for the front of the station</div>
+        <h2>A cleaner station.<br>A stronger identity.</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pricing" id="pricing">
+    <div class="container">
+      <div class="intro centered">
+        <div class="eyebrow">Two ways to own it</div>
+        <h2>Same object.<br>Your choice.</h2>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <span class="edition">Unbranded</span>
+          <strong class="price">£49.90</strong>
+          <p>Clean top rail. Same magnetic station and blade tray.</p>
+          <button class="btn secondary full" type="button">Add to basket</button>
+        </article>
+        <article class="price-card featured">
+          <span class="flag">Signature edition</span>
+          <span class="edition">Personalised</span>
+          <strong class="price">£69.90</strong>
+          <p>Your barber or shop name applied to the top rail.</p>
+          <a class="btn primary full" href="#personalise">Personalise now</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container final-inner">
+      <div class="eyebrow">Rizz Magnet</div>
+      <h2>Give the tools a place that deserves to be seen.</h2>
+      <a class="btn primary" href="#pricing">Choose your edition</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner"><span>RIZZ MAGNET</span><span>Premium barber station accessory</span></div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
