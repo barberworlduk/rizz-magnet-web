@@ -50,6 +50,7 @@
             poster="assets/rizz-1.jpeg"
             alt="Interactive 3D model of the Rizz Magnet barber station"
             camera-controls
+            disable-zoom
             touch-action="pan-y"
             camera-orbit="-12deg 108deg 105%"
             min-camera-orbit="auto 58deg 65%"
@@ -111,7 +112,7 @@
     <article class="detail-panel image-left personal-detail" id="personalise">
       <div class="detail-image name-image">
         <img src="assets/rizz-1.jpeg" alt="Personalised Rizz Magnet top rail">
-        <div class="name-overlay" id="nameOverlay">KING BARBER</div>
+        <div class="name-overlay" id="nameOverlay">YOUR BARBER</div>
       </div>
       <div class="detail-copy">
         <span class="detail-number">03</span>
@@ -120,7 +121,7 @@
         <p>Type a barber or shop name below. This is currently a live 2D preview; once we have a source model with a separate name plate, the same input can drive the 3D text.</p>
         <label for="nameInput">Barber / shop name</label>
         <div class="name-row">
-          <input id="nameInput" maxlength="18" value="KING BARBER" autocomplete="off" />
+          <input id="nameInput" maxlength="18" value="YOUR BARBER" autocomplete="off" />
           <button id="clearName" type="button" aria-label="Clear name">×</button>
         </div>
       </div>

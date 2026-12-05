@@ -4,8 +4,8 @@ const clearName = document.getElementById('clearName');
 const model = document.getElementById('rizzModel');
 
 function syncName(){
-  const value = (nameInput.value || 'YOUR NAME').trim().toUpperCase().slice(0,18);
-  nameOverlay.textContent = value || 'YOUR NAME';
+  const value = (nameInput.value || 'YOUR BARBER').trim().toUpperCase().slice(0,18);
+  nameOverlay.textContent = value || 'YOUR BARBER';
 }
 nameInput.addEventListener('input', syncName);
 clearName.addEventListener('click', ()=>{ nameInput.value=''; syncName(); nameInput.focus(); });
