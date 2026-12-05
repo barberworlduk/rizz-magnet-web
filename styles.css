@@ -602,3 +602,413 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:#7890a4}.foote
     right:-3px;
   }
 }
+
+
+/* ========================================================
+   EDITORIAL PRODUCT STORY
+   ======================================================== */
+
+.editorial-details{
+  padding:150px 0 0;
+  overflow:hidden;
+}
+
+.editorial-intro{
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:80px;
+  align-items:end;
+  padding-bottom:100px;
+}
+
+.editorial-intro h2,
+.story-copy h3,
+.story-copy-offset h3,
+.personalise-copy h3{
+  font-family:"Playfair Display",serif;
+}
+
+.editorial-intro h2{
+  max-width:780px;
+  margin:16px 0 0;
+  font-size:clamp(58px,7vw,100px);
+  line-height:.89;
+  letter-spacing:-.045em;
+}
+
+.editorial-intro > p{
+  max-width:430px;
+  margin:0 0 7px;
+  color:#9bafc0;
+  font-size:17px;
+  line-height:1.75;
+}
+
+
+/* Shared imagery */
+
+.story-media{
+  overflow:hidden;
+}
+
+.story-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.story-media-wide{
+  width:min(1440px,calc(100% - 42px));
+  height:clamp(570px,65vw,880px);
+  margin:0 auto;
+}
+
+.story-media-wide img{
+  object-position:center 43%;
+}
+
+
+/* Magnetic section */
+
+.story-caption{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  padding-top:54px;
+  padding-bottom:160px;
+}
+
+.story-copy-offset{
+  grid-column:2;
+  max-width:560px;
+}
+
+.story-copy-offset h3,
+.story-copy h3,
+.personalise-copy h3{
+  margin:15px 0 22px;
+  font-size:clamp(43px,5vw,72px);
+  line-height:.97;
+  letter-spacing:-.037em;
+}
+
+.story-copy-offset p,
+.story-copy p,
+.personalise-copy > p{
+  max-width:480px;
+  margin:0;
+  color:#94a8ba;
+  font-size:16px;
+  line-height:1.75;
+}
+
+
+/* Blade section */
+
+.blade-story{
+  padding:30px 0 175px;
+}
+
+.split-story{
+  display:grid;
+  grid-template-columns:.72fr 1.28fr;
+  gap:clamp(70px,9vw,150px);
+  align-items:center;
+}
+
+.story-copy{
+  max-width:440px;
+}
+
+.blade-editorial-image{
+  height:720px;
+}
+
+.blade-editorial-image img{
+  object-position:center 68%;
+}
+
+.quiet-detail{
+  display:block;
+  width:max-content;
+  margin-top:36px;
+  padding-top:13px;
+  border-top:1px solid rgba(210,230,247,.22);
+  color:#70879b;
+  font-size:11px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+
+
+/* Personalisation */
+
+.personalise-editorial{
+  padding:145px 0;
+  background:
+    linear-gradient(
+      180deg,
+      #0a1a2b 0%,
+      #0d2135 100%
+    );
+  border-top:1px solid rgba(210,230,247,.08);
+  border-bottom:1px solid rgba(210,230,247,.08);
+}
+
+.personalise-layout{
+  display:grid;
+  grid-template-columns:1.24fr .76fr;
+  gap:clamp(70px,8vw,135px);
+  align-items:center;
+}
+
+.personalise-visual{
+  position:relative;
+  min-height:720px;
+  overflow:hidden;
+  background:#091522;
+}
+
+.personalise-visual img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 35%;
+}
+
+.personalise-visual .name-overlay{
+  top:25%;
+  width:52%;
+  font-size:clamp(25px,3vw,46px);
+}
+
+.personalise-copy{
+  max-width:460px;
+}
+
+.personalise-copy label{
+  display:block;
+  margin-top:42px;
+  margin-bottom:10px;
+  color:#8da4b8;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+.personalise-copy .name-row{
+  gap:0;
+  border-bottom:1px solid rgba(220,236,255,.34);
+}
+
+.personalise-copy .name-row input{
+  height:62px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  font-size:21px;
+  letter-spacing:.02em;
+}
+
+.personalise-copy .name-row input:focus{
+  border:0;
+  box-shadow:none;
+}
+
+.personalise-copy .name-row button{
+  width:44px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#8198ac;
+}
+
+.personalise-copy .personalised-add{
+  margin-top:25px;
+}
+
+.personalise-note{
+  display:block;
+  margin-top:13px;
+  color:#657d91;
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+
+/* 3D viewer refinement */
+
+.viewer-hint{
+  left:50%;
+  right:auto;
+  transform:translateX(-50%);
+  padding:8px 0;
+  border:0;
+  background:transparent;
+  backdrop-filter:none;
+  color:#8097aa;
+  font-size:9px;
+  letter-spacing:.18em;
+}
+
+.model-card{
+  border-radius:20px;
+}
+
+
+/* Less template-like transitions */
+
+.story-media img,
+.personalise-visual img{
+  transition:transform 1.2s cubic-bezier(.2,.7,.2,1);
+}
+
+.story-media:hover img,
+.personalise-visual:hover img{
+  transform:scale(1.012);
+}
+
+
+/* ========================================================
+   EDITORIAL RESPONSIVE
+   ======================================================== */
+
+@media(max-width:980px){
+
+  .editorial-details{
+    padding-top:105px;
+  }
+
+  .editorial-intro{
+    grid-template-columns:1fr;
+    gap:35px;
+    padding-bottom:70px;
+  }
+
+  .editorial-intro > p{
+    max-width:580px;
+  }
+
+  .story-caption{
+    grid-template-columns:1fr;
+    padding-top:42px;
+    padding-bottom:110px;
+  }
+
+  .story-copy-offset{
+    grid-column:1;
+    max-width:600px;
+    margin-left:auto;
+    width:75%;
+  }
+
+  .split-story{
+    grid-template-columns:1fr;
+    gap:48px;
+  }
+
+  .blade-editorial-image{
+    height:650px;
+  }
+
+  .story-copy{
+    width:75%;
+  }
+
+  .personalise-layout{
+    grid-template-columns:1fr;
+    gap:58px;
+  }
+
+  .personalise-visual{
+    min-height:680px;
+  }
+
+  .personalise-copy{
+    max-width:600px;
+  }
+}
+
+
+@media(max-width:660px){
+
+  .editorial-details{
+    padding-top:82px;
+  }
+
+  .editorial-intro{
+    padding-bottom:52px;
+  }
+
+  .editorial-intro h2{
+    font-size:53px;
+  }
+
+  .editorial-intro > p{
+    font-size:15px;
+  }
+
+  .story-media-wide{
+    width:100%;
+    height:510px;
+  }
+
+  .story-caption{
+    padding:34px 22px 90px;
+  }
+
+  .story-copy-offset{
+    width:100%;
+    margin-left:0;
+  }
+
+  .story-copy-offset h3,
+  .story-copy h3,
+  .personalise-copy h3{
+    font-size:43px;
+  }
+
+  .blade-story{
+    padding:0 0 100px;
+  }
+
+  .split-story{
+    gap:36px;
+  }
+
+  .story-copy{
+    width:100%;
+  }
+
+  .blade-editorial-image{
+    height:530px;
+  }
+
+  .personalise-editorial{
+    padding:80px 0 90px;
+  }
+
+  .personalise-layout{
+    gap:42px;
+  }
+
+  .personalise-visual{
+    min-height:500px;
+  }
+
+  .personalise-visual .name-overlay{
+    font-size:20px;
+  }
+
+  .personalise-copy label{
+    margin-top:32px;
+  }
+
+  .model-card{
+    border-radius:16px;
+  }
+}

@@ -98,8 +98,7 @@
               </div>
             </div>
           </model-viewer>
-          <div class="viewer-label"><span class="pulse"></span> Live 3D from your 3MF</div>
-          <div class="viewer-hint">Drag / swipe to rotate</div>
+          <div class="viewer-hint">Drag to explore</div>
         </div>
       </div>
     </div>
@@ -113,60 +112,161 @@
     </div>
   </section>
 
-  <section class="section details" id="details">
-    <div class="container intro">
-      <div class="eyebrow">Designed to be noticed</div>
-      <h2>Small details<br>Sharper station</h2>
-      <p>The site stays deep navy and cool-toned so the red, white and blue product becomes the visual signature without drifting back into Barberworld’s black-and-gold language.</p>
+  
+  <section class="editorial-details" id="details">
+
+    <div class="container editorial-intro">
+      <div>
+        <div class="eyebrow">Designed around the station</div>
+        <h2>Everything in its place</h2>
+      </div>
+
+      <p>
+        Rizz Magnet keeps the tools you reach for most visible,
+        organised and close at hand — without adding more clutter
+        to the station.
+      </p>
     </div>
 
-    <article class="detail-panel image-left">
-      <div class="detail-image magnetic-image"><img src="assets/rizz-4.jpeg" alt="Magnetic hold detail"></div>
-      <div class="detail-copy">
-        <span class="detail-number">01</span>
-        <div class="eyebrow">Strong magnetic hold</div>
-        <h3>Tools where your hand expects them.</h3>
-        <p>Scissors and compatible metal tools stay suspended, visible and ready to lift away in one movement.</p>
+
+    <!-- MAGNETIC FEATURE -->
+    <article class="feature-story magnetic-story">
+
+      <div class="story-media story-media-wide">
+        <img
+          src="assets/rizz-4.jpeg"
+          alt="Rizz Magnet holding barber tools magnetically"
+        >
       </div>
+
+      <div class="container story-caption">
+        <div class="story-copy-offset">
+          <div class="eyebrow">Magnetic by design</div>
+
+          <h3>
+            Tools stay visible.<br>
+            Ready to lift.
+          </h3>
+
+          <p>
+            Scissors and compatible metal tools sit exactly where
+            your hand expects them. No searching across the station.
+          </p>
+        </div>
+      </div>
+
     </article>
 
-    <article class="detail-panel image-right">
-      <div class="detail-copy">
-        <span class="detail-number">02</span>
-        <div class="eyebrow">Built-in blade storage</div>
-        <h3>Razor blades live in the lower tray.</h3>
-        <p>The recessed lower section is designed as blade storage. It is not a non-slip rubber pad; the blade packets remain contained at the base of the station.</p>
-      </div>
-      <div class="detail-image blade-image"><img src="assets/rizz-2.jpeg" alt="Razor blades stored in the lower tray"></div>
-    </article>
 
-    <article class="detail-panel image-left personal-detail" id="personalise">
-      <div class="detail-image name-image">
-        <img src="assets/rizz-1.jpeg" alt="Personalised Rizz Magnet top rail">
-        <div class="name-overlay" id="nameOverlay">YOUR BARBER</div>
-      </div>
-      <div class="detail-copy">
-        <span class="detail-number">03</span>
-        <div class="eyebrow">Make it yours</div>
-        <h3>Your name becomes part of the station.</h3>
-        <p>Type a barber or shop name below. This is currently a live 2D preview; once we have a source model with a separate name plate, the same input can drive the 3D text.</p>
-        <label for="nameInput">Barber / shop name</label>
-        <div class="name-row">
-          <input id="nameInput" maxlength="18" value="YOUR BARBER" autocomplete="off" />
-          <button id="clearName" type="button" aria-label="Clear name">×</button>
+    <!-- BLADE STORAGE -->
+    <article class="feature-story blade-story">
+
+      <div class="container split-story">
+
+        <div class="story-copy">
+          <div class="eyebrow">Built-in storage</div>
+
+          <h3>
+            Blades, exactly<br>
+            where you need them
+          </h3>
+
+          <p>
+            The recessed base keeps razor blade packets together
+            and within reach, without needing another box on the
+            worktop.
+          </p>
+
+          <span class="quiet-detail">
+            Integrated into the base
+          </span>
         </div>
 
-        <button class="btn primary full personalised-add"
-                id="personalisedAddButton"
-                type="button"
-                data-add-product="personalised">
-          Add personalised — £69.90
-        </button>
+        <div class="story-media blade-editorial-image">
+          <img
+            src="assets/rizz-2.jpeg"
+            alt="Razor blades stored in the recessed Rizz Magnet base"
+          >
+        </div>
+
       </div>
+
     </article>
+
+
+    <!-- PERSONALISATION -->
+    <article class="personalise-editorial" id="personalise">
+
+      <div class="container personalise-layout">
+
+        <div class="personalise-visual">
+          <img
+            src="assets/rizz-1.jpeg"
+            alt="Personalised Rizz Magnet"
+          >
+
+          <div class="name-overlay" id="nameOverlay">
+            YOUR BARBER
+          </div>
+        </div>
+
+
+        <div class="personalise-copy">
+
+          <div class="eyebrow">Made yours</div>
+
+          <h3>
+            Put your name<br>
+            on the station
+          </h3>
+
+          <p>
+            Add your barber or shop name to the top rail.
+            Enter it below to preview your personalised Rizz Magnet.
+          </p>
+
+          <label for="nameInput">
+            Barber / shop name
+          </label>
+
+          <div class="name-row">
+            <input
+              id="nameInput"
+              maxlength="18"
+              value="YOUR BARBER"
+              autocomplete="off"
+            >
+
+            <button
+              id="clearName"
+              type="button"
+              aria-label="Clear name">
+              ×
+            </button>
+          </div>
+
+          <button
+            class="btn primary full personalised-add"
+            id="personalisedAddButton"
+            type="button"
+            data-add-product="personalised">
+            Add personalised — £69.90
+          </button>
+
+          <span class="personalise-note">
+            Up to 18 characters
+          </span>
+
+        </div>
+
+      </div>
+
+    </article>
+
   </section>
 
-  <section class="section lifestyle">
+
+<section class="section lifestyle">
     <div class="container lifestyle-card">
       <img src="assets/rizz-3.jpeg" alt="Rizz Magnet in a premium barbershop">
       <div class="lifestyle-shade"></div>
