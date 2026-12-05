@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Order confirmed — Rizz Magnet</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .success-page{
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      padding:30px;
+      background:
+        radial-gradient(circle at 50% 20%,#12395f,#06111d 55%,#030914);
+    }
+
+    .success-card{
+      width:min(650px,100%);
+      padding:60px 36px;
+      text-align:center;
+      border-radius:32px;
+      border:1px solid rgba(210,230,247,.18);
+      background:rgba(7,21,34,.86);
+      box-shadow:0 40px 120px rgba(0,0,0,.42);
+    }
+
+    .success-card h1{
+      margin:14px 0 18px;
+      font:600 clamp(48px,7vw,76px) "Playfair Display",serif;
+      line-height:.95;
+    }
+
+    .success-card p{
+      color:#9eb0c0;
+      line-height:1.7;
+    }
+
+    .success-card .btn{
+      margin-top:20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="success-page">
+
+    <div class="success-card">
+
+      <div class="eyebrow">
+        Rizz Magnet
+      </div>
+
+      <h1 id="successTitle">
+        Confirming your order…
+      </h1>
+
+      <p id="successText">
+        Please keep this page open for a moment.
+      </p>
+
+      <a class="btn primary"
+         href="/"
+         id="returnButton"
+         style="display:none">
+        Back to Rizz Magnet
+      </a>
+
+    </div>
+
+  </main>
+
+<script>
+(async () => {
+
+  const params =
+    new URLSearchParams(
+      window.location.search
+    );
+
+  const sessionId =
+    params.get('session_id');
+
+  const title =
+    document.getElementById(
+      'successTitle'
+    );
+
+  const text =
+    document.getElementById(
+      'successText'
+    );
+
+  const button =
+    document.getElementById(
+      'returnButton'
+    );
+
+
+  if (!sessionId) {
+
+    title.textContent =
+      'Order status unavailable';
+
+    text.textContent =
+      'Please return to Rizz Magnet.';
+
+    button.style.display =
+      'inline-flex';
+
+    return;
+  }
+
+
+  try {
+
+    const response =
+      await fetch(
+        `/api/session-status?session_id=${encodeURIComponent(sessionId)}`
+      );
+
+
+    const data =
+      await response.json();
+
+
+    if (
+      response.ok &&
+      data.status === 'complete'
+    ) {
+
+      localStorage.removeItem(
+        'rizz-magnet-cart-v1'
+      );
+
+
+      title.textContent =
+        'Order confirmed';
+
+
+      text.textContent =
+        data.customerEmail
+          ? `Thank you. Your confirmation will be sent to ${data.customerEmail}.`
+          : 'Thank you. Your payment has been received.';
+
+
+      button.style.display =
+        'inline-flex';
+
+    } else {
+
+      title.textContent =
+        'Payment not completed';
+
+      text.textContent =
+        'Your payment has not been completed yet.';
+
+      button.textContent =
+        'Return to Rizz Magnet';
+
+      button.style.display =
+        'inline-flex';
+    }
+
+  } catch {
+
+    title.textContent =
+      'Order received';
+
+    text.textContent =
+      'Please check your payment confirmation email for the final status.';
+
+    button.style.display =
+      'inline-flex';
+  }
+
+})();
+</script>
+
+</body>
+</html>
