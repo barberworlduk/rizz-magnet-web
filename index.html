@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-  <script src="https://js.stripe.com/dahlia/stripe.js"></script>
+<script src="https://js.stripe.com/dahlia/stripe.js"></script>
   <link rel="preload"
-        href="assets/rizz-magnet-realistic-closed-scissors.glb"
+        href="assets/rizz-magnet-from-3mf.glb"
         as="fetch"
         crossorigin>
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -69,35 +69,24 @@
         <div class="spotlight"></div>
         <div class="halo"></div>
         <div class="model-card">
-          <model-viewer
-            id="rizzModel"
-            src="assets/rizz-magnet-realistic-closed-scissors.glb"
-            alt="Interactive 3D model of the Rizz Magnet barber station"
-            camera-controls
-            disable-zoom
-            touch-action="pan-y"
-            camera-orbit="-12deg 108deg 105%"
-            min-camera-orbit="auto 58deg 65%"
-            max-camera-orbit="auto 122deg 165%"
-            field-of-view="28deg"
-            min-field-of-view="20deg"
-            max-field-of-view="42deg"
-            shadow-intensity="1.35"
-            shadow-softness="0.85"
-            exposure="1.12"
-            environment-image="neutral"
-            interaction-prompt="auto"
-            loading="eager"
-            reveal="auto">
-            <div slot="progress-bar" class="model-loading" aria-live="polite">
-              <div class="loading-ring">
-                <div class="loading-inner">
-                  <strong>Loading 3D model</strong>
-                  <span class="loading-percent">0%</span>
-                </div>
+          <div class="hero-light warm"></div>
+          <div class="hero-light cool"></div>
+          <div class="hero-bounce"></div>
+          <div class="hero-occlusion"></div>
+          <canvas
+            id="rizzCanvas"
+            class="rizz-three-canvas"
+            aria-label="Interactive 3D model of Rizz Magnet">
+          </canvas>
+
+          <div class="model-loading" id="threeLoader" aria-live="polite">
+            <div class="loading-ring" id="threeLoadingRing">
+              <div class="loading-inner">
+                <strong>Loading 3D model</strong>
+                <span class="loading-percent" id="threeLoadingPercent">0%</span>
               </div>
             </div>
-          </model-viewer>
+          </div>
           <div class="viewer-hint">Drag to explore</div>
         </div>
       </div>
@@ -385,6 +374,7 @@
   </div>
 </div>
 
+<script type="module" src="hero-three.bundle.js?v=8"></script>
 <script src="app.js"></script>
 <script src="shop.js"></script>
 </body>

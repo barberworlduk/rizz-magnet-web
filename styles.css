@@ -1266,3 +1266,587 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:#7890a4}.foote
   }
 }
 
+
+
+/* ========================================================
+   3D STATION CONTEXT
+   ======================================================== */
+
+.viewer-scale{
+  position:absolute;
+  z-index:4;
+  left:18px;
+  bottom:18px;
+  color:#748da2;
+  font-size:9px;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  pointer-events:none;
+}
+
+@media(max-width:660px){
+  .viewer-scale{
+    left:16px;
+    bottom:52px;
+    max-width:130px;
+    line-height:1.45;
+    font-size:8px;
+  }
+}
+
+
+
+
+
+/* ========================================================
+   RIZZ PHOTOREAL BARBERSHOP HERO V2
+   ======================================================== */
+
+.model-zone > .spotlight,
+.model-zone > .halo{
+  display:none !important;
+}
+
+.model-card{
+  position:absolute;
+  inset:0;
+  isolation:isolate;
+  overflow:hidden;
+  background:#080d11 !important;
+  border:1px solid rgba(230,238,243,.14);
+  box-shadow:
+    0 40px 100px rgba(0,0,0,.38);
+}
+
+
+/* Real photographic barber environment */
+
+.model-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3,7,10,.03) 0%,
+      rgba(3,7,10,.00) 60%,
+      rgba(3,7,10,.08) 100%
+    ),
+    url("assets/rizz-barbershop-bg.png");
+
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+}
+
+
+/*
+  Contact shadow directly on the marble.
+  Makes the 3D product feel physically placed,
+  rather than floating over a photograph.
+*/
+
+.model-card::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+
+  left:50%;
+  bottom:12%;
+
+  width:48%;
+  height:10%;
+
+  transform:
+    translateX(-50%)
+    perspective(500px)
+    rotateX(62deg);
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(0,0,0,.38) 0%,
+      rgba(0,0,0,.20) 38%,
+      rgba(0,0,0,.06) 66%,
+      transparent 78%
+    );
+
+  filter:blur(9px);
+  pointer-events:none;
+}
+
+
+.model-card model-viewer{
+  position:absolute;
+  inset:0;
+  z-index:2;
+
+  width:100%;
+  height:100%;
+
+  background:transparent !important;
+  --poster-color:transparent;
+}
+
+
+/* Controls */
+
+.model-loading{
+  z-index:20;
+}
+
+.viewer-hint{
+  z-index:10;
+  bottom:18px;
+
+  color:rgba(244,247,249,.72);
+  text-shadow:
+    0 1px 7px rgba(0,0,0,.75);
+}
+
+
+/* Do not lift / zoom entire scene on hover */
+
+.model-card:hover{
+  transform:none;
+}
+
+
+/* ========================================================
+   TABLET
+   ======================================================== */
+
+@media(max-width:1180px){
+
+  .model-zone{
+    min-height:620px;
+  }
+
+  .model-card::before{
+    background-position:center center;
+  }
+
+  .model-card::after{
+    bottom:11%;
+    width:52%;
+  }
+}
+
+
+/* ========================================================
+   PHONE
+   ======================================================== */
+
+@media(max-width:660px){
+
+  .model-zone{
+    min-height:510px;
+  }
+
+  .model-card{
+    border-radius:18px;
+  }
+
+  .model-card::before{
+    /*
+      Keeps the barber chair/environment visible
+      while leaving the counter under the product.
+    */
+    background-position:52% center;
+  }
+
+  .model-card::after{
+    width:58%;
+    height:9%;
+    bottom:12%;
+  }
+}
+
+
+
+/* ========================================================
+   HERO 3D REALISM TUNING
+   ======================================================== */
+
+.model-card::before{
+  filter:
+    brightness(.78)
+    saturate(.90)
+    contrast(1.05);
+}
+
+/* Contact shadow under the object */
+.model-card::after{
+  left:50%;
+  bottom:11.5%;
+  width:42%;
+  height:8%;
+
+  transform:
+    translateX(-50%)
+    perspective(500px)
+    rotateX(64deg);
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(0,0,0,.42) 0%,
+      rgba(0,0,0,.24) 42%,
+      rgba(0,0,0,.08) 68%,
+      transparent 82%
+    );
+
+  filter:blur(10px);
+}
+
+/* Slight blend with the environment */
+.model-card model-viewer{
+  filter:
+    contrast(1.01)
+    saturate(.95)
+    brightness(.97);
+}
+
+/* Slight vignette for integration */
+.model-zone::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255,255,255,0) 52%,
+      rgba(3,7,10,.05) 72%,
+      rgba(3,7,10,.14) 100%
+    );
+}
+
+/* Tablet */
+@media(max-width:1180px){
+  .model-card::after{
+    width:46%;
+    bottom:11%;
+  }
+}
+
+/* Phone */
+@media(max-width:660px){
+  .model-card::after{
+    width:50%;
+    height:7%;
+    bottom:11%;
+  }
+}
+
+
+
+/* ========================================================
+   HERO LIGHT MATCHING V3
+   Warmer key light + cooler fill + marble bounce
+   ======================================================== */
+
+.model-card::before{
+  filter:
+    brightness(.74)
+    saturate(.88)
+    contrast(1.08);
+}
+
+/* Existing contact shadow: stronger and tighter */
+.model-card::after{
+  left:50%;
+  bottom:11.2%;
+  width:40%;
+  height:7.2%;
+
+  transform:
+    translateX(-50%)
+    perspective(520px)
+    rotateX(64deg);
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(0,0,0,.46) 0%,
+      rgba(0,0,0,.28) 38%,
+      rgba(0,0,0,.10) 65%,
+      transparent 80%
+    );
+
+  filter:blur(10px);
+  z-index:1;
+}
+
+
+/* Warm barbershop key light from upper-right */
+.hero-light{
+  position:absolute;
+  pointer-events:none;
+  z-index:1;
+}
+
+.hero-light.warm{
+  top:-4%;
+  right:-2%;
+  width:54%;
+  height:56%;
+
+  background:
+    radial-gradient(
+      ellipse at 55% 30%,
+      rgba(255,214,155,.30) 0%,
+      rgba(255,198,120,.20) 18%,
+      rgba(255,173,78,.10) 38%,
+      rgba(255,160,70,0) 68%
+    );
+
+  filter:blur(18px);
+  mix-blend-mode:screen;
+  opacity:.80;
+}
+
+
+/* Cooler fill from left so whites don't look flat */
+.hero-light.cool{
+  left:-6%;
+  top:18%;
+  width:40%;
+  height:46%;
+
+  background:
+    radial-gradient(
+      ellipse at 40% 50%,
+      rgba(133,170,220,.14) 0%,
+      rgba(95,135,190,.08) 36%,
+      rgba(70,105,160,0) 72%
+    );
+
+  filter:blur(22px);
+  mix-blend-mode:screen;
+  opacity:.75;
+}
+
+
+/* Bounce from marble countertop */
+.hero-bounce{
+  position:absolute;
+  left:50%;
+  bottom:15%;
+  width:44%;
+  height:18%;
+  transform:translateX(-50%);
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255,248,235,.17) 0%,
+      rgba(244,230,208,.08) 34%,
+      rgba(244,230,208,0) 74%
+    );
+
+  filter:blur(20px);
+  pointer-events:none;
+  z-index:1;
+}
+
+
+/* Local ambient darkening around the product base area */
+.hero-occlusion{
+  position:absolute;
+  left:50%;
+  bottom:9%;
+  width:58%;
+  height:46%;
+  transform:translateX(-50%);
+
+  background:
+    radial-gradient(
+      ellipse at center 78%,
+      rgba(0,0,0,.13) 0%,
+      rgba(0,0,0,.08) 28%,
+      rgba(0,0,0,.03) 48%,
+      rgba(0,0,0,0) 74%
+    );
+
+  filter:blur(18px);
+  pointer-events:none;
+  z-index:1;
+}
+
+
+/* Product toning */
+.model-card model-viewer{
+  filter:
+    brightness(.93)
+    contrast(1.05)
+    saturate(.92);
+}
+
+
+/* Subtle lens-style vignette */
+.model-zone::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255,255,255,0) 54%,
+      rgba(3,7,10,.04) 72%,
+      rgba(3,7,10,.14) 100%
+    );
+}
+
+
+/* Tablet */
+@media(max-width:1180px){
+  .hero-light.warm{
+    width:58%;
+    height:54%;
+  }
+
+  .hero-bounce{
+    width:48%;
+  }
+
+  .model-card::after{
+    width:44%;
+  }
+}
+
+
+/* Phone */
+@media(max-width:660px){
+  .hero-light.warm{
+    width:64%;
+    height:48%;
+    top:-2%;
+    right:-4%;
+  }
+
+  .hero-light.cool{
+    width:46%;
+    height:40%;
+    left:-8%;
+    top:20%;
+  }
+
+  .hero-bounce{
+    width:54%;
+    bottom:15%;
+  }
+
+  .model-card::after{
+    width:48%;
+    height:6.8%;
+    bottom:11.4%;
+  }
+}
+
+
+/* Real HDR now lights the model — disable fake overlay lighting */
+.hero-light,
+.hero-bounce,
+.hero-occlusion{
+  display:none !important;
+}
+
+.model-card model-viewer{
+  filter:none !important;
+}
+
+
+
+/* ========================================================
+   HERO COLOUR CORRECTION V1
+   Keep blade tray visible, remove urine-yellow cast
+   ======================================================== */
+
+/* Background stays rich and warm, but not muddy */
+.model-card::before{
+  filter:
+    brightness(.82)
+    saturate(.90)
+    contrast(1.04) !important;
+}
+
+/*
+  Cool the model slightly after warm HDR lighting.
+  This is a practical correction layer so the product
+  doesn't go fully beige/yellow.
+*/
+.model-card model-viewer{
+  filter:
+    brightness(1.03)
+    contrast(1.04)
+    saturate(.88)
+    hue-rotate(-10deg) !important;
+}
+
+/* Slightly cleaner contact shadow */
+.model-card::after{
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(0,0,0,.38) 0%,
+      rgba(0,0,0,.22) 40%,
+      rgba(0,0,0,.08) 68%,
+      transparent 82%
+    ) !important;
+}
+
+/* Kill any leftover fake light layers if still present */
+.hero-light,
+.hero-bounce,
+.hero-occlusion{
+  display:none !important;
+}
+
+
+.three-debug-status{
+  position:absolute;
+  z-index:50;
+  left:14px;
+  top:14px;
+  padding:7px 10px;
+  border-radius:7px;
+  background:rgba(0,0,0,.72);
+  color:white;
+  font:11px/1.2 monospace;
+  pointer-events:none;
+}
+
+.rizz-three-canvas{
+  position:absolute !important;
+  inset:0 !important;
+  z-index:5 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  background:transparent !important;
+  touch-action:pan-y;
+}
+
+#threeLoader{
+  z-index:20;
+}
+
+/* Three.js two-axis inspection */
+.rizz-three-canvas{
+  touch-action:none !important;
+  filter:none !important;
+}
+
+.three-debug-status{
+  display:none !important;
+}
